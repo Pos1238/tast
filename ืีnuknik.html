@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Prompt', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+    animation:fadeIn 1.5s;
+    position:relative;
+}
+
+h1{
+    color:#ff4f81;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+button{
+    background:#ff4f81;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ff2e6a;
+}
+
+.hidden{
+    display:none;
+}
+
+.slider{
+    width:100%;
+    height:300px;
+    overflow:hidden;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+.slider img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    display:none;
+}
+
+.slider img.active{
+    display:block;
+    animation:fade 1s;
+}
+
+/* ❤️ หัวใจลอย */
+.heart{
+    position:absolute;
+    color:red;
+    animation:float 5s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* 🎂 เค้ก */
+.cake-area{
+    margin-top:15px;
+}
+
+.cake{
+    font-size:90px;
+    cursor:pointer;
+    position:relative;
+    display:inline-block;
+}
+
+.candle{
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.flame{
+    width:12px;
+    height:20px;
+    background:gold;
+    border-radius:50%;
+    box-shadow:0 0 15px orange;
+    animation:flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker{
+    from{transform:scale(1);}
+    to{transform:scale(1.2);}
+}
+
+/* animation */
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+    <!-- รูป -->
+    <div class="slider">
+        <img src="1.jpg" class="active">
+        <img src="2.jpg">
+        <img src="3.jpg">
+        <img src="4.jpg">
+    </div>
+
+    <h1>🎂 Happy Birthday 🎂</h1>
+
+    <!-- step 1 -->
+    <div id="step1">
+        <p>วันนี้เป็นวันพิเศษของคนพิเศษ ❤️</p>
+        <button onclick="nextStep(2)">กดดูต่อ 💖</button>
+    </div>
+
+    <!-- step 2 -->
+    <div id="step2" class="hidden">
+        <p>ขอบคุณที่เข้ามาเป็นรอยยิ้มของเค้านะ 😊</p>
+        <button onclick="nextStep(3)">ยังมีอีกนะ 🎁</button>
+    </div>
+
+    <!-- step 3 -->
+    <div id="step3" class="hidden">
+        <p>ทุกช่วงเวลาที่มีเธอ มันมีความหมายเสมอ 💕</p>
+        <button onclick="nextStep(4)">เปิดเซอร์ไพรส์สุดท้าย ✨</button>
+    </div>
+
+    <!-- step 4 -->
+    <div id="step4" class="hidden">
+        <h1>💖 รักเธอที่สุด 💖</h1>
+
+        <p>
+            สุขสันต์วันเกิดนะคนเก่ง 🎉<br><br>
+            ขอให้ปีนี้เต็มไปด้วยความสุข ❤️
+        </p>
+
+        <!-- 🎂 เค้ก -->
+        <div class="cake-area">
+            <div class="cake" onclick="blowCandle()">
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+                🎂
+            </div>
+
+            <p id="cakeText">แตะที่เค้กเพื่อเป่าเทียน 🎉</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* เปลี่ยนหน้า */
+function nextStep(step){
+
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.add("hidden");
+
+    if(step === 2) document.getElementById("step2").classList.remove("hidden");
+    if(step === 3) document.getElementById("step3").classList.remove("hidden");
+
+    if(step === 4){
+        document.getElementById("step4").classList.remove("hidden");
+        createHearts();
+    }
+}
+
+/* ❤️ หัวใจ */
+function createHearts(){
+
+    for(let i=0;i<50;i++){
+
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = (Math.random()*30+20) + "px";
+        heart.style.animationDuration = (Math.random()*3+2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),5000);
+    }
+}
+
+/* 🎂 เป่าเค้ก */
+function blowCandle(){
+
+    document.getElementById("flame").style.display = "none";
+
+    document.getElementById("cakeText").innerHTML =
+    "🎉 เย้! เทียนดับแล้ว ❤️";
+
+    createHearts();
+
+    setTimeout(()=>{
+        alert("🎂 Happy Birthday My Love ❤️");
+    },500);
+}
+
+/* สไลด์รูป */
+let slides = document.querySelectorAll(".slider img");
+let index = 0;
+
+setInterval(()=>{
+
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+
+},3000);
+
+</script>
+
+</body>
+</html>
